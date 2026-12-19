@@ -66,10 +66,11 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); margin-bottom: 2.5rem; }
 /* hero */
 .hero { min-height: 100svh; display: grid; align-items: center; padding-block: 7rem 3rem; }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: var(--gap); align-items: center; }
-h1 { font-size: clamp(2.75rem, 6.2vw, 5.25rem); letter-spacing: -0.02em; }
+h1 { font-size: clamp(3.4rem, 8.6vw, 7.25rem); line-height: 0.95; letter-spacing: -0.03em; }
 h1 .w { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: 0.08em; }
 h1 .w > span { display: inline-block; }
-.hero .lede { margin-top: 1.5rem; max-width: 30rem; font-size: 1.25rem; color: var(--color-muted); }
+.hero .build { margin-top: 1.5rem; max-width: 26rem; font: 600 clamp(1.45rem, 2.7vw, 2.1rem)/1.2 var(--font-display); color: var(--color-accent); }
+.hero .lede { margin-top: 1rem; max-width: 30rem; font-size: 1.1rem; color: var(--color-muted); }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 .btn { display: inline-block; white-space: nowrap; padding: 0.8rem 1.5rem; border-radius: 999px; text-decoration: none; font-weight: 500; border: 1px solid var(--color-line); transition: background-color 0.2s, border-color 0.2s, transform 0.2s; }
 .btn:hover { transform: translateY(-2px); border-color: var(--color-accent); }
@@ -92,8 +93,12 @@ h1 .w > span { display: inline-block; }
 .lyr.top path { stroke-width: 2; }
 .lyr .face { fill: color-mix(in oklch, var(--color-bg) 70%, transparent); }
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; position: absolute; inset: auto 0 0 0; }
-.chip { padding: 0.4rem 0.9rem; border: 1px solid var(--color-line); border-radius: 999px; font-size: 0.9rem;
-  background: color-mix(in oklch, var(--color-surface) 80%, transparent); backdrop-filter: blur(8px); white-space: nowrap; }
+.chip { width: 3rem; height: 3rem; display: grid; place-items: center; border: 1px solid var(--color-line); border-radius: 50%; background: color-mix(in oklch, var(--color-surface) 80%, transparent); backdrop-filter: blur(8px); }
+.chip img { width: 1.6rem; height: 1.6rem; display: block; }
+.stage::before { content: ""; position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklch, var(--color-accent) 38%, transparent), color-mix(in oklch, var(--color-accent-2) 10%, transparent) 60%, transparent); filter: blur(12px); }
+.ring { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); aspect-ratio: 1 / 0.3; border: 1px solid color-mix(in oklch, var(--color-accent) 30%, transparent); border-radius: 50%; }
+.ring.r1 { width: 62%; border-color: color-mix(in oklch, var(--color-accent-2) 34%, transparent); }
+.ring.r2 { width: 92%; }
 .chip:nth-child(odd) { border-color: color-mix(in oklch, var(--color-accent) 45%, transparent); }
 .chip:nth-child(even) { border-color: color-mix(in oklch, var(--color-accent-2) 50%, transparent); }
 .js .chips { inset: 0; display: block; pointer-events: none; }
@@ -121,16 +126,21 @@ h1 .w > span { display: inline-block; }
 
 
 /* bento */
-.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.bento { display: grid; gap: 1rem; }
 .bento.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.tile { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; padding: 1.5rem; border: 1px solid var(--color-line); border-radius: 1.25rem; background: color-mix(in oklch, var(--color-surface) 70%, transparent); }
+.bento.six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.six .tile { grid-column: span 2; }
+.six .s4 { grid-column: span 4; }
+.six .s6 { grid-column: 1 / -1; min-height: 0; flex-direction: row; align-items: center; justify-content: flex-start; gap: 2rem; }
+.six .s6 h3 { flex: 0 0 11rem; }
+.tile { container-type: inline-size; min-width: 0; min-height: 13rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.5rem; border: 1px solid var(--color-line); border-radius: 1.25rem; background: color-mix(in oklch, var(--color-surface) 70%, transparent); }
 .tile.wide { grid-column: span 2; }
 .tile.warm { background: linear-gradient(145deg, color-mix(in oklch, var(--color-accent) 24%, var(--color-surface)), var(--color-surface) 75%); }
 .tile.cool { background: linear-gradient(145deg, color-mix(in oklch, var(--color-accent-2) 20%, var(--color-surface)), var(--color-surface) 75%); }
-.tile h3 { font-size: 1.2rem; }
+.tile h3 { font-size: 1.2rem; line-height: 1.15; overflow-wrap: normal; }
 .tile p, .tile .sub { color: var(--color-muted); font-size: 1rem; }
 .tile .lead { color: var(--color-text); font-size: 1.2rem; line-height: 1.5; }
-.tile .big { font: 600 clamp(2.6rem, 5vw, 4rem)/1 var(--font-display); }
+.tile .big { font: 600 clamp(2.2rem, 26cqi, 4rem)/1 var(--font-display); white-space: nowrap; }
 .tile .tags { margin-top: 0; }
 
 /* projects with live previews */
@@ -178,13 +188,16 @@ footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: va
   .nav a:not(.brand):not(.cta) { display: none; }
 }
 @media (max-width: 860px) {
-  .bento, .bento.c3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento.c3, .bento.six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .six .tile { grid-column: span 1; }
+  .six .s4, .six .s6 { grid-column: 1 / -1; }
   .proj { grid-template-columns: minmax(0, 1fr); }
   .proj:nth-child(even) .shot { order: 0; }
 }
 @media (max-width: 560px) {
-  .bento, .bento.c3 { grid-template-columns: minmax(0, 1fr); }
-  .tile.wide { grid-column: auto; }
+  .bento.c3, .bento.six { grid-template-columns: minmax(0, 1fr); }
+  .tile.wide, .six .tile, .six .s4, .six .s6 { grid-column: auto; }
+  .six .s6 { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
   .case { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
   .case dd { margin-bottom: 0.6rem; }
 }
@@ -196,7 +209,7 @@ footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: va
 </head>
 <body>
 <nav class="nav" aria-label="Primary">
-  <a class="brand" href="#top">anishka.</a>
+  <a class="brand" href="#top">Anishka.</a>
   <a href="#work">Work</a>
   <a href="#skills">Skills</a>
   <a href="#experience">Experience</a>
@@ -207,26 +220,25 @@ footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: va
 <section class="hero">
   <div class="wrap">
     <div>
-      <h1 id="headline">Anishka builds full-stack, real-time web apps.</h1>
-      <p class="lede" data-r>CS student at IIIT Kota, seeking internships, PPOs and full-time roles.</p>
+      <h1 id="headline">Anishka Verma</h1>
+      <p class="build" data-r>I build full-stack, real-time and AI-powered web apps.</p>
+      <p class="lede" data-r>CS student at IIIT Kota, seeking internships and full-time roles.</p>
       <div class="actions" data-r>
-        <a class="btn primary" href="#contact" data-resume>Download resume</a>
+        <a class="btn primary" href="#contact" data-resume>Resume</a>
         <a class="btn" href="#work">See my work</a>
       </div>
     </div>
     <div class="stage" tabindex="0" role="img" aria-label="Four isometric layers standing for frontend, backend, data and AI. They lift apart when you hover.">
       <div class="rig">
-        <svg viewBox="0 0 400 340" aria-hidden="true">
+        <svg viewBox="0 105 400 340" aria-hidden="true">
           <g class="lyr" style="--i:0"><path class="face" d="M90 270L200 215L310 270L200 325Z"/><path d="M90 270V284L200 339L310 284V270"/></g>
           <g class="lyr" style="--i:1"><path class="face" d="M90 270L200 215L310 270L200 325Z"/><path d="M90 270V284L200 339L310 284V270"/></g>
           <g class="lyr" style="--i:2"><path class="face" d="M90 270L200 215L310 270L200 325Z"/><path d="M90 270V284L200 339L310 284V270"/></g>
           <g class="lyr top" style="--i:3"><path class="face" d="M90 270L200 215L310 270L200 325Z"/><path d="M90 270V284L200 339L310 284V270"/></g>
         </svg>
       </div>
-      <ul class="chips" aria-hidden="true">
-        <li class="chip">React</li><li class="chip">Next.js</li><li class="chip">Node.js</li><li class="chip">FastAPI</li>
-        <li class="chip">MongoDB</li><li class="chip">Socket.IO</li><li class="chip">Gemini API</li>
-      </ul>
+      <span class="ring r1"></span><span class="ring r2"></span>
+      <ul class="chips" aria-hidden="true"><li class="chip" data-ring="0" title="Node.js"><img src="https://cdn.simpleicons.org/nodedotjs" alt="Node.js" width="26" height="26"></li><li class="chip" data-ring="0" title="FastAPI"><img src="https://cdn.simpleicons.org/fastapi" alt="FastAPI" width="26" height="26"></li><li class="chip" data-ring="0" title="MongoDB"><img src="https://cdn.simpleicons.org/mongodb" alt="MongoDB" width="26" height="26"></li><li class="chip" data-ring="0" title="Socket.IO"><img src="https://cdn.simpleicons.org/socketdotio/white" alt="Socket.IO" width="26" height="26"></li><li class="chip" data-ring="1" title="React"><img src="https://cdn.simpleicons.org/react" alt="React" width="26" height="26"></li><li class="chip" data-ring="1" title="Next.js"><img src="https://cdn.simpleicons.org/nextdotjs/white" alt="Next.js" width="26" height="26"></li><li class="chip" data-ring="1" title="TypeScript"><img src="https://cdn.simpleicons.org/typescript" alt="TypeScript" width="26" height="26"></li><li class="chip" data-ring="1" title="Python"><img src="https://cdn.simpleicons.org/python" alt="Python" width="26" height="26"></li></ul>
     </div>
   </div>
 </section>
@@ -234,16 +246,16 @@ footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: va
 <section class="about" id="about">
   <div class="wrap">
     <h2 data-r>Who I am, briefly</h2>
-    <div class="bento">
-      <div class="tile wide warm" data-r>
+    <div class="bento six">
+      <div class="tile s4 warm" data-r>
         <p class="lead">I’m a final-year CS student at IIIT Kota, building MERN and Next.js apps with real-time features and LLM integrations. I care about the parts users never see: access control, rate limits and race conditions.</p>
         <p class="sub">I also speak at college events, dance, and make art with the Fine Arts Club.</p>
       </div>
       <div class="tile cool" data-r><span class="big">300+</span><p>DSA problems solved across graphs, DP and trees.</p></div>
-      <div class="tile" data-r><h3>Google WE’24 Scholar</h3><p>One of 200 chosen from 80,000+ applicants.</p></div>
-      <div class="tile" data-r><span class="big">Top 20</span><p>of 5,000+ teams at Innerve 9, AIT Pune.</p></div>
-      <div class="tile wide cool" data-r><h3>Looking for work</h3><p>Internships with a PPO, and full-time roles. I’m strongest on full-stack, real-time and AI-integrated products.</p></div>
+      <div class="tile" data-r><h3>Google WE’24 Scholar</h3><p>Top 1% of 30,000+ scholars nationwide.</p></div>
+      <div class="tile warm" data-r><span class="big">Top 20</span><p>of 5,000+ teams at Innerve 9, AIT Pune.</p></div>
       <div class="tile" data-r><h3>Women Techmakers</h3><p>Member since July 2024.</p></div>
+      <div class="tile s6 cool" data-r><h3>Looking for work</h3><p>Internships and full-time roles. I’m strongest on full-stack, real-time and AI-integrated products.</p></div>
     </div>
   </div>
 </section>
@@ -327,7 +339,7 @@ footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: va
   <div class="wrap">
     <h2 data-r>Experience and recognition</h2>
     <ul class="exp" data-r>
-      <li><b>Google TalentSprint WE’24</b><span>Scholar, 2024 to 2026. Top 200 of 80,000+ applicants; Python, OOP, GitLab and corporate skills training.</span></li>
+      <li><b>Google TalentSprint WE’24</b><span>Scholar, 2024 to 2026. Top 1% of 30,000+ scholars nationwide; Python, OOP, GitLab and corporate skills training.</span></li>
       <li><b>Tech Society (Techknow)</b><span>Senior Executive at IIIT Kota, Aug 2024 to Aug 2025. Led a team of 15+ through events, coding sessions and workshops.</span></li>
       <li><b>Team Green Campus Chapter</b><span>Assistant Editor and Storyteller at IIIT Kota, Sept 2023 to Aug 2024.</span></li>
       <li><b>Women Techmakers</b><span>Member, July 2024 to present.</span></li>
@@ -342,9 +354,9 @@ footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: va
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <h2 data-r>Looking for internships, PPOs and full-time roles.</h2>
+    <h2 data-r>Looking for internships and full-time roles.</h2>
     <ul data-r>
-      <li><a class="btn primary" href="#contact" data-resume>Download resume</a></li>
+      <li><a class="btn primary" href="#contact" data-resume>Resume</a></li>
       <li><a class="btn alt" href="mailto:anishkaverma046@gmail.com">anishkaverma046@gmail.com</a></li>
       <li><a class="btn" href="https://www.linkedin.com/in/anishkaaaaa/" target="_blank" rel="noopener">LinkedIn</a></li>
       <li><a class="btn" href="https://github.com/anishka7755" target="_blank" rel="noopener">GitHub</a></li>
@@ -398,14 +410,16 @@ footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: va
   const rig = stage.querySelector('.rig');
   const chips = [...stage.querySelectorAll('.chip')];
   let t = 0, speed = 0.006, goal = 0.006, rx = 0, ry = 0, trx = 0, try_ = 0;
+  const rings = [[], []]; chips.forEach(c => rings[+c.dataset.ring].push(c));
+  const radius = [0.31, 0.46], dir = [1.5, -1];
   const place = () => {
-    const R = stage.clientWidth * 0.44;
-    chips.forEach((c, i) => {
-      const a = t + i * 2 * Math.PI / chips.length, z = (Math.sin(a) + 1) / 2;
-      c.style.transform = `translate(-50%,-50%) translate(${Math.cos(a) * R}px,${Math.sin(a) * R * 0.3}px) scale(${0.75 + 0.35 * z})`;
-      c.style.opacity = 0.4 + 0.6 * z;
-      c.style.zIndex = Math.round(z * 10);
-    });
+    const w = stage.clientWidth;
+    rings.forEach((list, k) => list.forEach((c, i) => {
+      const a = dir[k] * t + i * 2 * Math.PI / list.length, z = (Math.sin(a) + 1) / 2, R = w * radius[k];
+      c.style.transform = `translate(-50%,-50%) translate(${Math.cos(a) * R}px,${Math.sin(a) * R * 0.3}px) scale(${0.8 + 0.3 * z})`;
+      c.style.opacity = 0.5 + 0.5 * z;
+      c.style.zIndex = z > 0.5 ? 2 : -1;
+    }));
   };
   const frame = () => {
     speed += (goal - speed) * 0.05; t += speed;
