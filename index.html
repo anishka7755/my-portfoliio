@@ -261,6 +261,24 @@ footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: va
     <ul>
       <li class="proj" data-r>
         <div class="shot">
+          <iframe src="https://receiptvault-nu.vercel.app/" title="ReceiptVault live preview" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
+          <a href="https://receiptvault-nu.vercel.app/" target="_blank" rel="noopener" aria-label="Open the ReceiptVault live site"><span>Open live site</span></a>
+        </div>
+        <div>
+          <h3>ReceiptVault</h3>
+          <p class="role">Solo project, 2026</p>
+          <p class="intro">An expense tracker that keeps the proof: add expenses by receipt photo, PDF, voice note, or English and Hinglish text.</p>
+          <dl class="case">
+            <dt>Problem</dt><dd>AI can misread a receipt, and the same receipt can arrive twice at once.</dd>
+            <dt>Approach</dt><dd>Gemini only extracts fields. A Zod schema and server rules decide what is saved, and unclear reads go to a review queue. A PostgreSQL advisory lock, a unique SHA-256 index and savepoints stop duplicates.</dd>
+            <dt>Result</dt><dd>39 API routes and 7 tables handle up to 20 expenses per message. 50 parallel uploads, 3 rounds, saved 1 and flagged 49 every time, with 209 server and 91 Playwright tests.</dd>
+          </dl>
+          <ul class="tags"><li>React</li><li>Express</li><li>PostgreSQL</li><li>Gemini API</li><li>Playwright</li></ul>
+          <div class="links"><a href="https://receiptvault-nu.vercel.app/" target="_blank" rel="noopener">Live site</a><a href="https://github.com/anishka7755/ReceiptVault" target="_blank" rel="noopener">Code</a></div>
+        </div>
+      </li>
+      <li class="proj" data-r>
+        <div class="shot">
           <iframe src="https://frontend-mauve-rho-2frl93wrlt.vercel.app/" title="CaseZero live preview" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
           <a href="https://frontend-mauve-rho-2frl93wrlt.vercel.app/" target="_blank" rel="noopener" aria-label="Open the CaseZero live site"><span>Open live site</span></a>
         </div>
@@ -324,7 +342,7 @@ footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: va
       <div class="tile warm" data-r><h3>Languages</h3><ul class="tags"><li>C++</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>SQL</li><li>Java</li><li>C</li></ul></div>
       <div class="tile" data-r><h3>Frontend</h3><ul class="tags"><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>GSAP</li><li>Chart.js</li><li>React Leaflet</li></ul></div>
       <div class="tile cool" data-r><h3>Backend</h3><ul class="tags"><li>Node.js</li><li>Express</li><li>FastAPI</li><li>Socket.IO</li><li>JWT</li><li>REST APIs</li></ul></div>
-      <div class="tile" data-r><h3>Data and tools</h3><ul class="tags"><li>MongoDB</li><li>SQLite</li><li>Git</li><li>GitHub Actions</li><li>Linux</li><li>Postman</li><li>Figma</li></ul></div>
+      <div class="tile" data-r><h3>Data and tools</h3><ul class="tags"><li>PostgreSQL</li><li>MongoDB</li><li>SQLite</li><li>Git</li><li>GitHub Actions</li><li>Linux</li><li>Postman</li><li>Figma</li></ul></div>
       <div class="tile wide warm" data-r><h3>Fundamentals and cloud</h3><ul class="tags"><li>DSA</li><li>OOP</li><li>Operating systems</li><li>DBMS</li><li>Computer networks</li><li>AWS</li><li>Machine learning basics</li></ul></div>
     </div>
   </div>
