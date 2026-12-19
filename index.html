@@ -13,7 +13,6 @@
  * paper: oklch(0.16 0.02 45) · accent: oklch(0.72 0.19 45) · display: Bricolage Grotesque · body: Instrument Sans · hero: headline left, isometric stack with orbiting tools right · nav: floating pill · footer: one line · imagery: none, line figure · signature: the stack that lifts apart under the pointer
  * axes: dark/grotesque/orange · posture: split · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, single build with no log to vary against; the figure is the one unusual move */
-@property --lift { syntax: "<number>"; inherits: true; initial-value: 6; }
 :root {
   --color-bg: oklch(0.16 0.02 45);
   --color-surface: oklch(0.2 0.025 45);
@@ -64,7 +63,7 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); margin-bottom: 2.5rem; }
 .nav .cta:hover { background: var(--color-accent); color: var(--color-accent-ink); }
 
 /* hero */
-.hero { min-height: 100svh; display: grid; align-items: center; padding-block: 7rem 3rem; }
+.hero { position: relative; min-height: 100svh; display: grid; align-items: center; padding-block: 7rem 3rem; }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: var(--gap); align-items: center; }
 .copy { container-type: inline-size; min-width: 0; }
 h1 { font-size: clamp(2.4rem, 13.5cqi, 6.2rem); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
@@ -80,26 +79,26 @@ h1 .w > span { display: inline-block; }
 .btn.primary { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
 
 /* stage: isometric stack + orbit */
-.stage { --lift: 6; position: relative; height: clamp(320px, 42vw, 500px); perspective: 900px; transition: --lift 0.6s cubic-bezier(0.22, 1, 0.36, 1); touch-action: pan-y; }
-.stage:hover, .stage:focus-within { --lift: 26; }
-.rig { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
-.rig svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.lyr { transform: translateY(calc(var(--i) * var(--lift) * -1px)); }
-.lyr { --c: var(--color-line); }
-.lyr:nth-of-type(1) { --c: color-mix(in oklch, var(--color-accent-2) 60%, transparent); }
-.lyr:nth-of-type(2) { --c: var(--color-accent-2); }
-.lyr:nth-of-type(3) { --c: color-mix(in oklch, var(--color-accent) 60%, transparent); }
-.lyr path { fill: none; stroke: var(--c); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.lyr.top { --c: var(--color-accent); }
-.lyr.top path { stroke-width: 2; }
-.lyr .face { fill: color-mix(in oklch, var(--color-bg) 70%, transparent); }
+.stage { position: relative; height: clamp(360px, 44vw, 560px); perspective: 900px; touch-action: pan-y; }
+.stage::before { content: ""; position: absolute; inset: 10% 5% 0; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklch, var(--color-accent) 42%, transparent), color-mix(in oklch, var(--color-accent-2) 10%, transparent) 62%, transparent); filter: blur(14px); }
+.ring { position: absolute; left: 50%; top: 56%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 1px solid color-mix(in oklch, var(--color-accent) 30%, transparent); border-radius: 50%; }
+.ring.r1 { width: 74%; border-color: color-mix(in oklch, var(--color-accent-2) 32%, transparent); }
+.ring.r2 { width: 108%; }
+.rig { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: center; transform-style: preserve-3d; will-change: transform; }
+.rig picture { display: contents; }
+.avatar { height: 92%; width: auto; max-width: 100%; object-fit: contain; -webkit-mask-image: linear-gradient(to bottom, var(--color-text) 84%, transparent); mask-image: linear-gradient(to bottom, var(--color-text) 84%, transparent); }
+.glass { position: absolute; left: 0; bottom: 6%; z-index: 3; display: grid; gap: 0.15rem; max-width: 13rem; padding: 0.9rem 1.1rem; border: 1px solid var(--color-line); border-radius: 1.1rem; background: color-mix(in oklch, var(--color-surface) 55%, transparent); backdrop-filter: blur(14px); font-size: 0.95rem; }
+.glass span { color: var(--color-muted); font-size: 0.875rem; }
+.scroll { position: absolute; left: 50%; bottom: 1.25rem; transform: translateX(-50%); width: 3rem; height: 3rem; display: grid; place-items: center; border: 1px solid var(--color-line); border-radius: 50%; background: color-mix(in oklch, var(--color-bg) 60%, transparent); backdrop-filter: blur(10px); animation: nudge 2.4s ease-in-out infinite; }
+.scroll:hover, .scroll:focus-visible { border-color: var(--color-accent); color: var(--color-accent); animation-play-state: paused; }
+@keyframes nudge { 50% { transform: translate(-50%, 6px); } }
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; position: absolute; inset: auto 0 0 0; }
 .chip { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.9rem; border: 1px solid var(--color-line); border-radius: 999px; font-size: 0.9rem;
   background: color-mix(in oklch, var(--color-surface) 80%, transparent); backdrop-filter: blur(8px); white-space: nowrap; }
 .chip img { width: 1rem; height: 1rem; display: block; }
 .chip:nth-child(odd) { border-color: color-mix(in oklch, var(--color-accent) 45%, transparent); }
 .chip:nth-child(even) { border-color: color-mix(in oklch, var(--color-accent-2) 50%, transparent); }
-.js .chips { inset: 0; display: block; pointer-events: none; }
+.js .chips { inset: 14% 0 0 0; display: block; pointer-events: none; }
 .js .chip { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 
 /* about */
@@ -177,7 +176,10 @@ footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: va
 
 @media (max-width: 860px) {
   .hero .wrap, .about .wrap { grid-template-columns: minmax(0, 1fr); }
-  .stage { order: -1; height: 300px; }
+  .stage { height: 360px; }
+  .glass { bottom: -0.75rem; padding: 0.6rem 0.85rem; font-size: 0.85rem; max-width: 11rem; }
+  .glass span { font-size: 0.78rem; }
+  .scroll { display: none; }
   .hero { padding-top: 6rem; }
   .row { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
   .row .n { padding: 0; }
@@ -226,18 +228,14 @@ footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: va
         <a class="btn" href="#work">See my work</a>
       </div>
     </div>
-    <div class="stage" tabindex="0" role="img" aria-label="Four isometric layers standing for frontend, backend, data and AI. They lift apart when you hover.">
-      <div class="rig">
-        <svg viewBox="0 0 400 340" aria-hidden="true">
-          <g class="lyr" style="--i:0"><path class="face" d="M90 270L200 215L310 270L200 325Z"/><path d="M90 270V284L200 339L310 284V270"/></g>
-          <g class="lyr" style="--i:1"><path class="face" d="M90 270L200 215L310 270L200 325Z"/><path d="M90 270V284L200 339L310 284V270"/></g>
-          <g class="lyr" style="--i:2"><path class="face" d="M90 270L200 215L310 270L200 325Z"/><path d="M90 270V284L200 339L310 284V270"/></g>
-          <g class="lyr top" style="--i:3"><path class="face" d="M90 270L200 215L310 270L200 325Z"/><path d="M90 270V284L200 339L310 284V270"/></g>
-        </svg>
-      </div>
+    <div class="stage">
+      <span class="ring r1"></span><span class="ring r2"></span>
+      <div class="rig"><picture><source srcset="avatar.webp" type="image/webp"><img class="avatar" src="avatar.png" width="1000" height="991" alt="Illustration of Anishka in a cap and headphones" fetchpriority="high" decoding="async"></picture></div>
       <ul class="chips" aria-hidden="true"><li class="chip"><img src="https://cdn.simpleicons.org/react" alt="" width="16" height="16">React</li><li class="chip"><img src="https://cdn.simpleicons.org/nextdotjs/white" alt="" width="16" height="16">Next.js</li><li class="chip"><img src="https://cdn.simpleicons.org/nodedotjs" alt="" width="16" height="16">Node.js</li><li class="chip"><img src="https://cdn.simpleicons.org/fastapi" alt="" width="16" height="16">FastAPI</li><li class="chip"><img src="https://cdn.simpleicons.org/mongodb" alt="" width="16" height="16">MongoDB</li><li class="chip"><img src="https://cdn.simpleicons.org/socketdotio/white" alt="" width="16" height="16">Socket.IO</li><li class="chip"><img src="https://cdn.simpleicons.org/googlegemini" alt="" width="16" height="16">Gemini API</li></ul>
+      <div class="glass"><b>Google WE’24 Scholar</b><span>Top 1% of 30,000+ scholars</span></div>
     </div>
   </div>
+  <a class="scroll" href="#about" aria-label="Scroll to the next section"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 </section>
 
 <section class="about" id="about">
@@ -413,7 +411,7 @@ footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: va
       const a = t + i * 2 * Math.PI / chips.length, z = (Math.sin(a) + 1) / 2;
       c.style.transform = `translate(-50%,-50%) translate(${Math.cos(a) * R}px,${Math.sin(a) * R * 0.3}px) scale(${0.75 + 0.35 * z})`;
       c.style.opacity = 0.4 + 0.6 * z;
-      c.style.zIndex = Math.round(z * 10);
+      c.style.zIndex = z > 0.5 ? 2 : 0;
     });
   };
   const frame = () => {
