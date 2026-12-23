@@ -54,27 +54,18 @@
     });
   }
 
-  // Stage: chips orbit the stack; the avatar itself stays still.
+  // Stage: the chips sit still around the avatar. Nothing here moves.
   const stage = document.querySelector('.stage');
   const chips = [...stage.querySelectorAll('.chip')];
-  let t = 0;
-  const speed = 0.006;
   const place = () => {
     const R = Math.min(stage.clientWidth * (innerWidth > 860 ? 0.38 : 0.4), 330);
     chips.forEach((c, i) => {
-      const a = t + i * 2 * Math.PI / chips.length, z = (Math.sin(a) + 1) / 2;
+      const a = i * 2 * Math.PI / chips.length, z = (Math.sin(a) + 1) / 2;
       c.style.transform = `translate(-50%,-50%) translate(${Math.cos(a) * R}px,${Math.sin(a) * R * 0.3}px) scale(${0.75 + 0.35 * z})`;
       c.style.opacity = 0.4 + 0.6 * z;
       c.style.zIndex = z > 0.5 ? 2 : 0;
     });
   };
-  const frame = () => {
-    t += speed;
-    place();
-    requestAnimationFrame(frame);
-  };
   place();
-  if (!reduce) {
-    requestAnimationFrame(frame);
-  }
+  addEventListener('resize', place);
 })();
