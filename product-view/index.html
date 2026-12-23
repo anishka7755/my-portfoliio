@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anishka Verma | Product Design</title>
+<meta name="description" content="Anishka Verma, final-year CS student at IIIT Kota, designs web products and builds them full-stack, from user flows and interfaces to APIs and databases.">
+<meta name="theme-color" content="#160c08">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Anishka Verma | Product Design">
+<meta property="og:description" content="I design web products and build them, from the first user flow to the database.">
+<meta property="og:image" content="https://anishka7755.github.io/my-portfoliio/avatar.png">
+<script>
+// Runs before the page paints, so a saved theme never flashes.
+(() => {
+  let theme = null;
+  try { theme = localStorage.getItem('theme'); } catch {}
+  document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="nav" aria-label="Primary">
+  <a class="brand" href="#top">Anishka.</a>
+  <a href="#work">Work</a>
+  <a href="#skills">Skills</a>
+  <a href="#experience">Experience</a>
+  <button class="theme" id="theme" type="button" role="switch" aria-checked="false" aria-label="Light mode" hidden>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 14.200A8.600 8.600 0 0 1 9.800 3.500a8.600 8.600 0 1 0 10.700 10.700z"/></svg>
+    <span class="knob"></span>
+  </button>
+  <a class="cta" href="#contact">Contact</a>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <h1 id="headline">Anishka Verma</h1>
+  <div class="wrap">
+    <div class="copy">
+      <p class="build" data-r>I design web products and build them into working software.</p>
+      <p class="lede" data-r>Final-year CS student at IIIT Kota, looking for a product design internship.</p>
+      <div class="actions" data-r>
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn" href="../Anishka_Verma_Resume_Product_Design.pdf" target="_blank" rel="noopener">Resume</a>
+      </div>
+    </div>
+    <div class="stage">
+      <span class="orbit"></span>
+      <div class="rig"><picture><source srcset="../avatar.webp" type="image/webp"><img class="avatar" src="../avatar.png" width="1000" height="991" alt="Illustration of Anishka in a cap and headphones" fetchpriority="high" decoding="async"></picture></div>
+      <ul class="chips" aria-hidden="true"><li class="chip"><img src="https://cdn.simpleicons.org/figma" alt="" width="16" height="16">Figma</li><li class="chip"><img src="https://cdn.simpleicons.org/react" alt="" width="16" height="16">React</li><li class="chip"><img class="mono" src="https://cdn.simpleicons.org/nextdotjs/white" alt="" width="16" height="16">Next.js</li><li class="chip"><img src="https://cdn.simpleicons.org/nodedotjs" alt="" width="16" height="16">Node.js</li><li class="chip"><img src="https://cdn.simpleicons.org/fastapi" alt="" width="16" height="16">FastAPI</li><li class="chip"><img src="https://cdn.simpleicons.org/mongodb" alt="" width="16" height="16">MongoDB</li><li class="chip"><img class="mono" src="https://cdn.simpleicons.org/socketdotio/white" alt="" width="16" height="16">Socket.IO</li><li class="chip"><img src="https://cdn.simpleicons.org/googlegemini" alt="" width="16" height="16">Gemini API</li></ul>
+    </div>
+    <p class="aside" data-r><b>Google WE’24 Scholar</b><span>Top 1% of 30,000+ scholars</span></p>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <h2 data-r>Who I am,<br>briefly</h2>
+    <div class="bento six">
+      <div class="tile s4 warm" data-r>
+        <p class="lead">I’m a final-year CS student at IIIT Kota, and I like working on both halves of a product. I plan the flow, the screens and the wording, then build the React front end and the APIs behind it. I care most about what happens when something is unclear or goes wrong.</p>
+        <p class="sub">I also speak at college events, dance, and make art with the Fine Arts Club.</p>
+      </div>
+      <div class="tile cool" data-r><span class="big">300+</span><p>DSA problems solved across platforms.</p></div>
+      <div class="tile" data-r><h3>Google WE’24 Scholar</h3><p>Top 1% of 30,000+ scholars nationwide.</p></div>
+      <div class="tile warm" data-r><span class="big">Top 20</span><p>of 5,000+ teams at Innerve 9, AIT Pune.</p></div>
+      <div class="tile" data-r><h3>Women Techmakers</h3><p>Member since July 2024.</p></div>
+      <div class="tile s6 cool" data-r><h3>Looking for work</h3><p>Internships and full-time roles. I’d like to design products people use every day, and I can help build them too.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2 data-r>Selected work</h2>
+    <ul>
+      <li class="proj" data-r>
+        <div class="shot">
+          <iframe src="https://receiptvault-nu.vercel.app/" title="ReceiptVault live preview" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
+          <a href="https://receiptvault-nu.vercel.app/" target="_blank" rel="noopener" aria-label="Open the ReceiptVault live site"><span>Open live site</span></a>
+        </div>
+        <div>
+          <div>
+          <h3>ReceiptVault</h3>
+          <p class="role">Solo project, 2026</p>
+          <p class="intro">An expense tracker that keeps the proof: add expenses by receipt photo, PDF, voice note, or English and Hinglish text.</p>
+          </div>
+          <div>
+          <dl class="case">
+            <dt>Problem</dt><dd>Recording an expense takes effort, and an app that guesses wrong is hard to trust with money.</dd>
+            <dt>Design</dt><dd>One message can hold several expenses, by photo, PDF, voice or text. When something is unclear, the app asks one question. Possible duplicates appear side by side, and you decide.</dd>
+            <dt>Result</dt><dd>A live product with its own design system, checked from 320 to 1440px, with visible focus and reduced-motion support.</dd>
+          </dl>
+          <ul class="tags"><li>User flows</li><li>UX writing</li><li>Design system</li><li>Responsive design</li></ul>
+          <div class="links"><a href="https://receiptvault-nu.vercel.app/" target="_blank" rel="noopener">Live site</a><a href="https://github.com/anishka7755/ReceiptVault" target="_blank" rel="noopener">Code</a></div>
+          </div>
+        </div>
+      </li>
+      <li class="proj" data-r>
+        <div class="shot">
+          <iframe src="https://frontend-mauve-rho-2frl93wrlt.vercel.app/" title="CaseZero live preview" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
+          <a href="https://frontend-mauve-rho-2frl93wrlt.vercel.app/" target="_blank" rel="noopener" aria-label="Open the CaseZero live site"><span>Open live site</span></a>
+        </div>
+        <div>
+          <h3>CaseZero</h3>
+          <p class="role">Solo project, 2026</p>
+          <p class="intro">A cyber-noir murder mystery where you interrogate AI suspects, decrypt ciphers and file an accusation.</p>
+          <dl class="case">
+            <dt>Problem</dt><dd>A new player has to understand the case, the clues and the suspects before the game gets fun.</dd>
+            <dt>Design</dt><dd>Guest entry skips sign-up, a how-to-play guide explains the rules, and each case moves from briefing to evidence to interviews to an accusation.</dd>
+            <dt>Result</dt><dd>Errors speak in the game’s voice, stuck players can reveal the answer after two wrong accusations, and icon buttons are labelled for screen readers.</dd>
+          </dl>
+          <ul class="tags"><li>Onboarding</li><li>Visual design</li><li>Error states</li><li>Accessibility</li></ul>
+          <div class="links"><a href="https://frontend-mauve-rho-2frl93wrlt.vercel.app/" target="_blank" rel="noopener">Live site</a><a href="https://github.com/anishka7755/CaseZero" target="_blank" rel="noopener">Code</a></div>
+        </div>
+      </li>
+      <li class="proj" data-r>
+        <div class="shot">
+          <iframe src="https://pawconnect-bay.vercel.app/" title="PawConnect live preview" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
+          <a href="https://pawconnect-bay.vercel.app/" target="_blank" rel="noopener" aria-label="Open the PawConnect live site"><span>Open live site</span></a>
+        </div>
+        <div>
+          <h3>PawConnect</h3>
+          <p class="role">Lead developer, built with Archita Agrawal</p>
+          <p class="intro">A rescue and adoption platform for citizens, volunteers, adopters and admins.</p>
+          <dl class="case">
+            <dt>Problem</dt><dd>Citizens, volunteers, adopters and admins need different things from the same rescue.</dd>
+            <dt>Design</dt><dd>Each role gets its own dashboard. A citizen follows a report from Pending to Assigned to Rescued, and volunteers can sort cases by distance.</dd>
+            <dt>Result</dt><dd>An adoption finishes only after the volunteer and the adopter both confirm it.</dd>
+          </dl>
+          <ul class="tags"><li>Role-based dashboards</li><li>Status design</li><li>Maps</li><li>Two-sided flows</li></ul>
+          <div class="links"><a href="https://pawconnect-bay.vercel.app/" target="_blank" rel="noopener">Live site</a><a href="https://github.com/ArchitaAgrawal25/PawConnect" target="_blank" rel="noopener">Code</a></div>
+        </div>
+      </li>
+      <li class="proj" data-r>
+        <div class="shot">
+          <iframe src="https://bondspacefrontend.vercel.app/" title="BondSpace live preview" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
+          <a href="https://bondspacefrontend.vercel.app/" target="_blank" rel="noopener" aria-label="Open the BondSpace live site"><span>Open live site</span></a>
+        </div>
+        <div>
+          <h3>BondSpace</h3>
+          <p class="role">Team lead of three, 30-hour hackathon</p>
+          <p class="intro">A roommate and co-living matching platform with a voice-first survey.</p>
+          <dl class="case">
+            <dt>Problem</dt><dd>Roommate matches rarely explain why two people fit.</dd>
+            <dt>Design</dt><dd>A five-question voice survey replaces a long form, and each match comes with its reasons.</dd>
+            <dt>Result</dt><dd>If a match feels wrong, people can ask for another and say why. Matched roommates share a moodboard and expenses.</dd>
+          </dl>
+          <ul class="tags"><li>Voice survey</li><li>Explainable results</li><li>Feedback loop</li></ul>
+          <div class="links"><a href="https://bondspacefrontend.vercel.app/" target="_blank" rel="noopener">Live site</a><a href="https://github.com/anishka7755/BondSpace" target="_blank" rel="noopener">Code</a></div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="receiptvault">
+  <div class="wrap">
+    <h2 data-r>Inside ReceiptVault</h2>
+    <p class="inside-intro" data-r>What should an expense tracker do when it isn’t sure? Here’s what I decided, and one thing that broke along the way.</p>
+    <div class="bento six">
+      <div class="tile s4 shotile" data-r><img src="../receiptvault-review.webp" width="1536" height="1200" loading="lazy" decoding="async" alt="ReceiptVault’s Review page. Two ₹140 entries at Tiffin House are compared side by side, under the question: Did you pay twice?"></div>
+      <div class="tile warm" data-r><h3>Ask, don’t guess</h3><p class="lead">Two ₹140 payments at one shop could be a mistake or two lunches. The app can’t know, so it shows both and asks. Until you answer, only the earlier one counts.</p></div>
+      <div class="tile cool" data-r><p class="swap"><s>Verified</s>Logged</p><p>The app stores your receipt but can’t prove it’s genuine, so I changed the word.</p></div>
+      <div class="tile" data-r><h3>One bright colour</h3><p>Lime marks the main action, the current selection and the logo. Everything else stays quiet.</p></div>
+      <div class="tile warm" data-r><h3>What broke on iPhone</h3><p>Tapping Send opened Review, because the tab bar returned under your finger as the keyboard closed. Now it waits 400ms.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2 data-r>Skills</h2>
+    <div class="bento c3">
+      <div class="tile wide cool" data-r><h3>Product design</h3><ul class="tags"><li>User flows</li><li>Interaction design</li><li>Visual design</li><li>Prototyping</li><li>Design systems</li><li>Responsive design</li><li>Accessibility</li><li>UX writing</li><li>Figma</li><li>Canva</li></ul></div>
+      <div class="tile warm" data-r><h3>Languages</h3><ul class="tags"><li>C++</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>SQL</li><li>Java</li><li>C</li></ul></div>
+      <div class="tile" data-r><h3>Frontend</h3><ul class="tags"><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>GSAP</li><li>Chart.js</li><li>React Leaflet</li></ul></div>
+      <div class="tile warm" data-r><h3>Backend</h3><ul class="tags"><li>Node.js</li><li>Express</li><li>FastAPI</li><li>Socket.IO</li><li>JWT</li><li>REST APIs</li></ul></div>
+      <div class="tile" data-r><h3>Data and tools</h3><ul class="tags"><li>PostgreSQL</li><li>MongoDB</li><li>SQLite</li><li>Git</li><li>GitHub Actions</li><li>Linux</li><li>Postman</li></ul></div>
+      <div class="tile full" data-r><h3>Fundamentals and cloud</h3><ul class="tags"><li>DSA</li><li>OOP</li><li>Operating systems</li><li>DBMS</li><li>Computer networks</li><li>AWS</li><li>Machine learning basics</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2 data-r>Experience and recognition</h2>
+    <ul class="exp" data-r>
+      <li><b>Google TalentSprint WE’24</b><span>Scholar, 2024 to 2026. Top 1% of 30,000+ scholars nationwide; Python, OOP, GitLab and corporate skills training.</span></li>
+      <li><b>Tech Society (Techknow)</b><span>Senior Executive at IIIT Kota, Aug 2024 to Aug 2025. Led a team of 15+ through events, coding sessions and workshops.</span></li>
+      <li><b>Team Green Campus Chapter</b><span>Assistant Editor and Storyteller at IIIT Kota, Sept 2023 to Aug 2024.</span></li>
+      <li><b>Fine Arts Club (Artive)</b><span>Member at IIIT Kota, Sept 2023 to present.</span></li>
+      <li><b>Performing Arts Club (Incognito)</b><span>Member at IIIT Kota, Sept 2023 to Aug 2024.</span></li>
+      <li><b>Women Techmakers</b><span>Member, July 2024 to present.</span></li>
+      <li><b>Innerve 9, AIT Pune</b><span>Finalist, top 20 of 5,000+ teams.</span></li>
+      <li><b>Odoo Hackathon</b><span>Top 50 of 850+ teams, Feb 2025.</span></li>
+      <li><b>Smart India Hackathon 2024</b><span>Internal finalist.</span></li>
+      <li><b>Certifications</b><span>Google UX Design Process, Google AI Essentials, AWS Educate Machine Learning Foundations, Introducing Generative AI with AWS, Deloitte Data Analytics (Forage).</span></li>
+      <li><b>Education</b><span>B.Tech in Computer Science, IIIT Kota, 2023 to 2027.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+  <div class="panel">
+  <div>
+    <h2 data-r>Let’s design something useful.</h2>
+    <p class="muted" data-r>I’m looking for product design internships and full-time roles.</p>
+    <ul data-r>
+      <li><a class="btn primary" href="../Anishka_Verma_Resume_Product_Design.pdf" target="_blank" rel="noopener">Resume</a></li>
+      <li><a class="btn alt" href="mailto:anishkaverma046@gmail.com">anishkaverma046@gmail.com</a></li>
+      <li><a class="btn" href="https://www.linkedin.com/in/anishkaaaaa/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a class="btn" href="https://github.com/anishka7755" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a class="btn" href="tel:+916392389930">+91 63923 89930</a></li>
+    </ul>
+  </div>
+  <img class="peek" src="../avatar-laptop.webp" width="960" height="1039" alt="Illustration of Anishka working on a laptop" loading="lazy" decoding="async">
+  </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Anishka Verma. Lucknow, India.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="../assets/site.js"></script>
+<script type="module" src="../assets/avatar3d.js"></script>
+</body>
+</html>

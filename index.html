@@ -5,207 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anishka Verma | Full-Stack Developer</title>
 <meta name="description" content="Anishka Verma, CS student at IIIT Kota, builds full-stack, real-time and AI-powered web apps with React, Next.js, Node.js and FastAPI.">
+<meta name="theme-color" content="#160c08">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Anishka Verma | Full-Stack Developer">
+<meta property="og:description" content="I build full-stack, real-time and AI-powered web apps.">
+<meta property="og:image" content="https://anishka7755.github.io/my-portfoliio/avatar.png">
+<script>
+// Runs before the page paints, so a saved theme never flashes.
+(() => {
+  let theme = null;
+  try { theme = localStorage.getItem('theme'); } catch {}
+  document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* Hallmark · shape: split hero with orbit stage, indexed work list · genre: atmospheric · theme: custom · job: hire · idea: "A full-stack student's portfolio built around a stack she can pull apart." · vibe: "dark warm glass, orbiting stack"
- * paper: oklch(0.16 0.02 45) · accent: oklch(0.72 0.19 45) · display: Bricolage Grotesque · body: Instrument Sans · hero: headline left, isometric stack with orbiting tools right · nav: floating pill · footer: one line · imagery: none, line figure · signature: the stack that lifts apart under the pointer
- * axes: dark/grotesque/orange · posture: split · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, single build with no log to vary against; the figure is the one unusual move */
-:root {
-  --color-bg: oklch(0.16 0.02 45);
-  --color-surface: oklch(0.2 0.025 45);
-  --color-text: oklch(0.95 0.012 70);
-  --color-muted: oklch(0.74 0.02 60);
-  --color-accent: oklch(0.72 0.19 45);
-  --color-accent-2: oklch(0.8 0.11 190);
-  --color-accent-ink: oklch(0.18 0.03 45);
-  --color-line: color-mix(in oklch, var(--color-text) 14%, transparent);
-  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
-  --gutter: clamp(1.25rem, 5vw, 4rem);
-  --measure: 1180px;
-  --gap: clamp(1.5rem, 4vw, 4rem);
-}
-*, *::before, *::after { box-sizing: border-box; }
-html, body { overflow-x: clip; }
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body {
-  margin: 0; background: var(--color-bg); color: var(--color-text);
-  font: 400 1.0625rem/1.6 var(--font-body);
-  background-image:
-    radial-gradient(60rem 40rem at 85% -10%, color-mix(in oklch, var(--color-accent) 30%, transparent), transparent 70%),
-    radial-gradient(45rem 32rem at -10% 55%, color-mix(in oklch, var(--color-accent-2) 13%, transparent), transparent 70%),
-    radial-gradient(40rem 30rem at 100% 85%, color-mix(in oklch, var(--color-accent) 12%, transparent), transparent 70%);
-  background-repeat: no-repeat;
-}
-h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.05; margin: 0; color: var(--color-text); overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
-a { color: inherit; }
-::selection { background: var(--color-accent); color: var(--color-accent-ink); }
-html { scrollbar-color: var(--color-accent) var(--color-bg); }
-p { margin: 0; }
-ul { list-style: none; margin: 0; padding: 0; }
-:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
-.wrap { width: min(100% - 2 * var(--gutter), var(--measure)); margin-inline: auto; }
-section { padding-block: clamp(4rem, 10vw, 7.5rem); }
-h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); margin-bottom: 2.5rem; }
-.muted { color: var(--color-muted); }
-
-/* nav */
-.nav { position: fixed; top: 1rem; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 0.25rem;
-  padding: 0.35rem; border: 1px solid var(--color-line); border-radius: 999px;
-  background: color-mix(in oklch, var(--color-bg) 72%, transparent); backdrop-filter: blur(14px); }
-.nav a { text-decoration: none; padding: 0.5rem 1rem; border-radius: 999px; font-size: 0.95rem; color: var(--color-muted); transition: color 0.2s, background-color 0.2s; }
-.nav a:hover { color: var(--color-text); }
-.nav .brand { font-family: var(--font-display); font-weight: 600; color: var(--color-text); }
-.nav .cta { border: 1px solid var(--color-accent); color: var(--color-text); }
-.nav .cta:hover { background: var(--color-accent); color: var(--color-accent-ink); }
-
-/* hero */
-.hero { position: relative; min-height: 100svh; display: grid; align-items: center; padding-block: 7rem 3rem; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: var(--gap); align-items: center; }
-.copy { container-type: inline-size; min-width: 0; }
-h1 { font-size: clamp(2.4rem, 13.5cqi, 6.2rem); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
-h1 .w { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: 0.08em; }
-h1 .w > span { display: inline-block; }
-.hero .build { margin-top: 1.5rem; max-width: 26rem; font: 600 clamp(1.45rem, 2.7vw, 2.1rem)/1.2 var(--font-display); color: var(--color-accent); }
-.hero .lede { margin-top: 1rem; max-width: 30rem; font-size: 1.1rem; color: var(--color-muted); }
-.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-.btn { display: inline-block; white-space: nowrap; padding: 0.8rem 1.5rem; border-radius: 999px; text-decoration: none; font-weight: 500; border: 1px solid var(--color-line); transition: background-color 0.2s, border-color 0.2s, transform 0.2s; }
-.btn:hover { transform: translateY(-2px); border-color: var(--color-accent); }
-.btn:active { transform: translateY(0) scale(0.98); }
-.nav a:active, .links a:active { opacity: 0.7; }
-.btn.primary { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
-
-/* stage: isometric stack + orbit */
-.stage { position: relative; height: clamp(360px, 44vw, 560px); perspective: 900px; touch-action: pan-y; }
-.stage::before { content: ""; position: absolute; inset: 10% 5% 0; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklch, var(--color-accent) 42%, transparent), color-mix(in oklch, var(--color-accent-2) 10%, transparent) 62%, transparent); filter: blur(14px); }
-.ring { position: absolute; left: 50%; top: 56%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 1px solid color-mix(in oklch, var(--color-accent) 30%, transparent); border-radius: 50%; }
-.ring.r1 { width: 74%; border-color: color-mix(in oklch, var(--color-accent-2) 32%, transparent); }
-.ring.r2 { width: 108%; }
-.rig { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: center; transform-style: preserve-3d; will-change: transform; }
-.rig picture { display: contents; }
-.avatar { height: 92%; width: auto; max-width: 100%; object-fit: contain; -webkit-mask-image: linear-gradient(to bottom, var(--color-text) 84%, transparent); mask-image: linear-gradient(to bottom, var(--color-text) 84%, transparent); }
-.glass { position: absolute; left: 0; bottom: 6%; z-index: 3; display: grid; gap: 0.15rem; max-width: 13rem; padding: 0.9rem 1.1rem; border: 1px solid var(--color-line); border-radius: 1.1rem; background: color-mix(in oklch, var(--color-surface) 55%, transparent); backdrop-filter: blur(14px); font-size: 0.95rem; }
-.glass span { color: var(--color-muted); font-size: 0.875rem; }
-.scroll { position: absolute; left: 50%; bottom: 1.25rem; transform: translateX(-50%); width: 3rem; height: 3rem; display: grid; place-items: center; border: 1px solid var(--color-line); border-radius: 50%; background: color-mix(in oklch, var(--color-bg) 60%, transparent); backdrop-filter: blur(10px); animation: nudge 2.4s ease-in-out infinite; }
-.scroll:hover, .scroll:focus-visible { border-color: var(--color-accent); color: var(--color-accent); animation-play-state: paused; }
-@keyframes nudge { 50% { transform: translate(-50%, 6px); } }
-.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; position: absolute; inset: auto 0 0 0; }
-.chip { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.9rem; border: 1px solid var(--color-line); border-radius: 999px; font-size: 0.9rem;
-  background: color-mix(in oklch, var(--color-surface) 80%, transparent); backdrop-filter: blur(8px); white-space: nowrap; }
-.chip img { width: 1rem; height: 1rem; display: block; }
-.chip:nth-child(odd) { border-color: color-mix(in oklch, var(--color-accent) 45%, transparent); }
-.chip:nth-child(even) { border-color: color-mix(in oklch, var(--color-accent-2) 50%, transparent); }
-.js .chips { inset: 14% 0 0 0; display: block; pointer-events: none; }
-.js .chip { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
-
-/* about */
-.about .wrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--gap); }
-.about h2 { margin: 0; }
-.about p { font-size: 1.3rem; line-height: 1.55; max-width: 38rem; }
-.about p + p { margin-top: 1.25rem; color: var(--color-muted); font-size: 1.0625rem; }
-
-/* work */
-.row { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; gap: var(--gap); align-items: start; padding-block: 2rem; border-top: 1px solid var(--color-line); transition: border-color 0.25s; }
-.row:last-child { border-bottom: 1px solid var(--color-line); }
-.row:hover { border-top-color: var(--color-accent); }
-.row .n { font-family: var(--font-display); color: var(--color-muted); padding-top: 0.5rem; }
-.row h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: 0.6rem; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
-.row:hover h3 { transform: translateX(8px); }
-.row p { color: var(--color-muted); max-width: 40rem; }
-.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
-.tags li { font-size: 0.875rem; padding: 0.2rem 0.7rem; border: 1px solid var(--color-line); border-radius: 999px; color: var(--color-muted); }
-.links { display: flex; gap: 1.25rem; padding-top: 0.6rem; }
-.links a { text-decoration-color: var(--color-line); text-underline-offset: 0.3em; }
-.links a:hover { text-decoration-color: var(--color-accent); color: var(--color-accent); }
-
-
-/* bento */
-.bento { display: grid; gap: 1rem; }
-.bento.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.bento.six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.six .tile { grid-column: span 2; }
-.six .s4 { grid-column: span 4; }
-.six .s6 { grid-column: 1 / -1; min-height: 0; flex-direction: row; align-items: center; justify-content: flex-start; gap: 2rem; }
-.six .s6 h3 { flex: 0 0 11rem; }
-.tile { container-type: inline-size; min-width: 0; min-height: 13rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.5rem; border: 1px solid var(--color-line); border-radius: 1.25rem; background: color-mix(in oklch, var(--color-surface) 70%, transparent); }
-.tile.wide { grid-column: span 2; }
-.tile.warm { background: linear-gradient(145deg, color-mix(in oklch, var(--color-accent) 24%, var(--color-surface)), var(--color-surface) 75%); }
-.tile.cool { background: linear-gradient(145deg, color-mix(in oklch, var(--color-accent-2) 20%, var(--color-surface)), var(--color-surface) 75%); }
-.tile h3 { font-size: 1.2rem; line-height: 1.15; overflow-wrap: normal; }
-.tile p, .tile .sub { color: var(--color-muted); font-size: 1rem; }
-.tile .lead { color: var(--color-text); font-size: 1.2rem; line-height: 1.5; }
-.tile .big { font: 600 clamp(2.2rem, 26cqi, 4rem)/1 var(--font-display); white-space: nowrap; }
-.tile .tags { margin-top: 0; }
-
-/* projects with live previews */
-.proj { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--gap); align-items: center; padding-block: 2.75rem; border-top: 1px solid var(--color-line); }
-.proj:last-child { border-bottom: 1px solid var(--color-line); }
-.proj:nth-child(even) .shot { order: 2; }
-.proj h3 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
-.proj .role { color: var(--color-accent-2); margin: 0.35rem 0 1rem; }
-.proj .intro { font-size: 1.15rem; }
-.case { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.6rem 1rem; margin: 1.25rem 0 0; }
-.case dt { color: var(--color-accent-2); }
-.case dd { margin: 0; color: var(--color-muted); }
-.shot { --s: 0.3; position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 1rem; border: 1px solid var(--color-line); background: var(--color-surface); transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
-.shot iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; background: var(--color-surface); }
-.shot a { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-end; padding: 1rem; text-decoration: none; }
-.shot a span { padding: 0.4rem 0.9rem; border-radius: 999px; background: var(--color-accent); color: var(--color-accent-ink); font-size: 0.9rem; font-weight: 500; opacity: 0; transition: opacity 0.2s; }
-.shot a:hover span, .shot a:focus-visible span { opacity: 1; }
-@media (hover: none) { .shot a span { opacity: 1; } }
-.proj .links { padding-top: 1.25rem; }
-.btn.alt { border-color: color-mix(in oklch, var(--color-accent-2) 55%, transparent); }
-
-/* skills + experience */
-.defs { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: 1.1rem var(--gap); }
-.defs dt { color: var(--color-muted); }
-.defs dd { margin: 0; }
-.defs dt, .defs dd { padding-top: 1.1rem; border-top: 1px solid var(--color-line); }
-.exp li { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: 0.25rem var(--gap); padding-block: 1.1rem; border-top: 1px solid var(--color-line); }
-.exp li:last-child { border-bottom: 1px solid var(--color-line); }
-.exp b { font-weight: 500; }
-.exp span { color: var(--color-muted); }
-
-/* contact */
-.contact h2 { font-size: clamp(2.5rem, 7vw, 5.5rem); max-width: 14ch; }
-.contact ul { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: var(--color-muted); font-size: 0.95rem; }
-
-@media (max-width: 860px) {
-  .hero .wrap, .about .wrap { grid-template-columns: minmax(0, 1fr); }
-  .stage { height: 360px; }
-  .glass { bottom: -0.75rem; padding: 0.6rem 0.85rem; font-size: 0.85rem; max-width: 11rem; }
-  .glass span { font-size: 0.78rem; }
-  .scroll { display: none; }
-  .hero { padding-top: 6rem; }
-  .row { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
-  .row .n { padding: 0; }
-  .defs, .exp li { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
-  .defs dd { border-top: 0; padding-top: 0; margin-bottom: 0.75rem; }
-  .nav a:not(.brand):not(.cta) { display: none; }
-}
-@media (max-width: 860px) {
-  .bento.c3, .bento.six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .six .tile { grid-column: span 1; }
-  .six .s4, .six .s6 { grid-column: 1 / -1; }
-  .proj { grid-template-columns: minmax(0, 1fr); }
-  .proj:nth-child(even) .shot { order: 0; }
-}
-@media (max-width: 560px) {
-  .bento.c3, .bento.six { grid-template-columns: minmax(0, 1fr); }
-  .tile.wide, .six .tile, .six .s4, .six .s6 { grid-column: auto; }
-  .six .s6 { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
-  .case { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
-  .case dd { margin-bottom: 0.6rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <nav class="nav" aria-label="Primary">
@@ -213,15 +29,20 @@ footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: va
   <a href="#work">Work</a>
   <a href="#skills">Skills</a>
   <a href="#experience">Experience</a>
+  <button class="theme" id="theme" type="button" role="switch" aria-checked="false" aria-label="Light mode" hidden>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 14.200A8.600 8.600 0 0 1 9.800 3.500a8.600 8.600 0 1 0 10.700 10.700z"/></svg>
+    <span class="knob"></span>
+  </button>
   <a class="cta" href="#contact">Contact</a>
 </nav>
 
 <main id="top">
 <section class="hero">
+  <h1 id="headline">Anishka Verma</h1>
   <div class="wrap">
     <div class="copy">
-      <h1 id="headline">Anishka Verma</h1>
-      <p class="build" data-r>I build full-stack, real-time and AI-powered web apps.</p>
+      <p class="build" data-r>I build full-stack, <span class="nb">real-time</span> and <span class="nb">AI-powered</span> web apps.</p>
       <p class="lede" data-r>CS student at IIIT Kota, seeking internships and full-time roles.</p>
       <div class="actions" data-r>
         <a class="btn primary" href="#contact" data-resume>Resume</a>
@@ -229,18 +50,17 @@ footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: va
       </div>
     </div>
     <div class="stage">
-      <span class="ring r1"></span><span class="ring r2"></span>
+      <span class="orbit"></span>
       <div class="rig"><picture><source srcset="avatar.webp" type="image/webp"><img class="avatar" src="avatar.png" width="1000" height="991" alt="Illustration of Anishka in a cap and headphones" fetchpriority="high" decoding="async"></picture></div>
-      <ul class="chips" aria-hidden="true"><li class="chip"><img src="https://cdn.simpleicons.org/react" alt="" width="16" height="16">React</li><li class="chip"><img src="https://cdn.simpleicons.org/nextdotjs/white" alt="" width="16" height="16">Next.js</li><li class="chip"><img src="https://cdn.simpleicons.org/nodedotjs" alt="" width="16" height="16">Node.js</li><li class="chip"><img src="https://cdn.simpleicons.org/fastapi" alt="" width="16" height="16">FastAPI</li><li class="chip"><img src="https://cdn.simpleicons.org/mongodb" alt="" width="16" height="16">MongoDB</li><li class="chip"><img src="https://cdn.simpleicons.org/socketdotio/white" alt="" width="16" height="16">Socket.IO</li><li class="chip"><img src="https://cdn.simpleicons.org/googlegemini" alt="" width="16" height="16">Gemini API</li></ul>
-      <div class="glass"><b>Google WE’24 Scholar</b><span>Top 1% of 30,000+ scholars</span></div>
+      <ul class="chips" aria-hidden="true"><li class="chip"><img src="https://cdn.simpleicons.org/react" alt="" width="16" height="16">React</li><li class="chip"><img class="mono" src="https://cdn.simpleicons.org/nextdotjs/white" alt="" width="16" height="16">Next.js</li><li class="chip"><img src="https://cdn.simpleicons.org/nodedotjs" alt="" width="16" height="16">Node.js</li><li class="chip"><img src="https://cdn.simpleicons.org/fastapi" alt="" width="16" height="16">FastAPI</li><li class="chip"><img src="https://cdn.simpleicons.org/mongodb" alt="" width="16" height="16">MongoDB</li><li class="chip"><img class="mono" src="https://cdn.simpleicons.org/socketdotio/white" alt="" width="16" height="16">Socket.IO</li><li class="chip"><img src="https://cdn.simpleicons.org/googlegemini" alt="" width="16" height="16">Gemini API</li></ul>
     </div>
+    <p class="aside" data-r><b>Google WE’24 Scholar</b><span>Top 1% of 30,000+ scholars</span></p>
   </div>
-  <a class="scroll" href="#about" aria-label="Scroll to the next section"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 </section>
 
 <section class="about" id="about">
   <div class="wrap">
-    <h2 data-r>Who I am, briefly</h2>
+    <h2 data-r>Who I am,<br>briefly</h2>
     <div class="bento six">
       <div class="tile s4 warm" data-r>
         <p class="lead">I’m a final-year CS student at IIIT Kota, building MERN and Next.js apps with real-time features and LLM integrations. I care about the parts users never see: access control, rate limits and race conditions.</p>
@@ -265,9 +85,12 @@ footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: va
           <a href="https://receiptvault-nu.vercel.app/" target="_blank" rel="noopener" aria-label="Open the ReceiptVault live site"><span>Open live site</span></a>
         </div>
         <div>
+          <div>
           <h3>ReceiptVault</h3>
           <p class="role">Solo project, 2026</p>
           <p class="intro">An expense tracker that keeps the proof: add expenses by receipt photo, PDF, voice note, or English and Hinglish text.</p>
+          </div>
+          <div>
           <dl class="case">
             <dt>Problem</dt><dd>AI can misread a receipt, and the same receipt can arrive twice at once.</dd>
             <dt>Approach</dt><dd>Gemini only extracts fields. A Zod schema and server rules decide what is saved, and unclear reads go to a review queue. A PostgreSQL advisory lock, a unique SHA-256 index and savepoints stop duplicates.</dd>
@@ -275,6 +98,7 @@ footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: va
           </dl>
           <ul class="tags"><li>React</li><li>Express</li><li>PostgreSQL</li><li>Gemini API</li><li>Playwright</li></ul>
           <div class="links"><a href="https://receiptvault-nu.vercel.app/" target="_blank" rel="noopener">Live site</a><a href="https://github.com/anishka7755/ReceiptVault" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
       </li>
       <li class="proj" data-r>
@@ -367,6 +191,8 @@ footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: va
 
 <section class="contact" id="contact">
   <div class="wrap">
+  <div class="panel">
+  <div>
     <h2 data-r>Looking for internships and full-time roles.</h2>
     <ul data-r>
       <li><a class="btn primary" href="#contact" data-resume>Resume</a></li>
@@ -376,81 +202,16 @@ footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: va
       <li><a class="btn" href="tel:+916392389930">+91 63923 89930</a></li>
     </ul>
   </div>
+  <img class="peek" src="avatar-laptop.webp" width="960" height="1039" alt="Illustration of Anishka working on a laptop" loading="lazy" decoding="async">
+  </div>
+  </div>
 </section>
 </main>
 <footer><div class="wrap">© 2026 Anishka Verma. Lucknow, India.</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script>
-(() => {
-  const root = document.documentElement;
-  root.classList.add('js');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hasGsap = window.gsap && window.ScrollTrigger;
-
-  // Resume link: replace the URL below whenever it changes. Drive sharing must be "Anyone with the link".
-  const RESUME = 'https://drive.google.com/file/d/1oAu-7RjVb96b62iq0exuKXIZAXwtwv7p/view?usp=drive_link';
-  if (!RESUME.startsWith('PASTE')) document.querySelectorAll('[data-resume]').forEach(a => { a.href = RESUME; a.target = '_blank'; a.rel = 'noopener'; });
-
-  // Live previews: scale the 1280px iframe to fit its frame; tilt toward the pointer.
-  const shots = [...document.querySelectorAll('.shot')];
-  const fit = () => shots.forEach(el => el.style.setProperty('--s', el.clientWidth / 1280));
-  fit(); addEventListener('resize', fit); addEventListener('load', fit);
-  if (!reduce) shots.forEach(el => {
-    el.addEventListener('pointermove', e => {
-      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      el.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
-    });
-    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
-  });
-
-  // Headline: split into words (the same idea as React Bits' SplitText), reveal with GSAP.
-  const h1 = document.getElementById('headline');
-  h1.innerHTML = h1.textContent.split(' ').map(w => `<span class="w"><span>${w}</span></span>`).join(' ');
-  if (hasGsap && !reduce) {
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.from('#headline .w > span', { yPercent: 110, duration: 0.9, ease: 'power4.out', stagger: 0.07, delay: 0.1 });
-    gsap.set('[data-r]', { opacity: 0, y: 28 });
-    ScrollTrigger.batch('[data-r]', {
-      start: 'top 90%', once: true,
-      onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08, overwrite: true })
-    });
-  }
-
-  // Stage: chips orbit the stack; the rig eases toward the pointer.
-  const stage = document.querySelector('.stage');
-  const rig = stage.querySelector('.rig');
-  const chips = [...stage.querySelectorAll('.chip')];
-  let t = 0, speed = 0.006, goal = 0.006, rx = 0, ry = 0, trx = 0, try_ = 0;
-  const place = () => {
-    const R = stage.clientWidth * 0.44;
-    chips.forEach((c, i) => {
-      const a = t + i * 2 * Math.PI / chips.length, z = (Math.sin(a) + 1) / 2;
-      c.style.transform = `translate(-50%,-50%) translate(${Math.cos(a) * R}px,${Math.sin(a) * R * 0.3}px) scale(${0.75 + 0.35 * z})`;
-      c.style.opacity = 0.4 + 0.6 * z;
-      c.style.zIndex = z > 0.5 ? 2 : 0;
-    });
-  };
-  const frame = () => {
-    speed += (goal - speed) * 0.05; t += speed;
-    rx += (trx - rx) * 0.08; ry += (try_ - ry) * 0.08;
-    rig.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-    place();
-    requestAnimationFrame(frame);
-  };
-  place();
-  if (!reduce) {
-    stage.addEventListener('pointermove', e => {
-      const r = stage.getBoundingClientRect();
-      try_ = ((e.clientX - r.left) / r.width - 0.5) * 24;
-      trx = -((e.clientY - r.top) / r.height - 0.5) * 16;
-      goal = 0.014;
-    });
-    stage.addEventListener('pointerleave', () => { trx = try_ = 0; goal = 0.006; });
-    requestAnimationFrame(frame);
-  }
-})();
-</script>
+<script src="assets/site.js"></script>
+<script type="module" src="assets/avatar3d.js"></script>
 </body>
 </html>
