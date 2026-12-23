@@ -54,11 +54,10 @@
     });
   }
 
-  // Stage: chips orbit the stack; the rig eases toward the pointer.
+  // Stage: chips orbit the stack; the avatar itself stays still.
   const stage = document.querySelector('.stage');
-  const rig = stage.querySelector('.rig');
   const chips = [...stage.querySelectorAll('.chip')];
-  let t = 0, speed = 0.006, goal = 0.006, rx = 0, ry = 0, trx = 0, try_ = 0;
+  let t = 0, speed = 0.006, goal = 0.006;
   const place = () => {
     const R = Math.min(stage.clientWidth * (innerWidth > 860 ? 0.38 : 0.4), 330);
     chips.forEach((c, i) => {
@@ -70,21 +69,13 @@
   };
   const frame = () => {
     speed += (goal - speed) * 0.05; t += speed;
-    rx += (trx - rx) * 0.08; ry += (try_ - ry) * 0.08;
-    if (!document.querySelector('.avatar3d')) rig.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`; else rig.style.transform = '';
     place();
     requestAnimationFrame(frame);
   };
   place();
   if (!reduce) {
-    document.querySelector('.hero').addEventListener('pointermove', e => {
-      const r = stage.getBoundingClientRect();
-      const lim = v => Math.max(-0.5, Math.min(0.5, v));
-      try_ = lim((e.clientX - r.left) / r.width - 0.5) * 24;
-      trx = -lim((e.clientY - r.top) / r.height - 0.5) * 16;
-      goal = 0.014;
-    });
-    document.querySelector('.hero').addEventListener('pointerleave', () => { trx = try_ = 0; goal = 0.006; });
+    document.querySelector('.hero').addEventListener('pointermove', () => { goal = 0.014; });
+    document.querySelector('.hero').addEventListener('pointerleave', () => { goal = 0.006; });
     requestAnimationFrame(frame);
   }
 })();

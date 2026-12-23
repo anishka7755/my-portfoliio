@@ -112,7 +112,7 @@ h2 { font-size: clamp(2.3rem, 5.6vw, 4.5rem); letter-spacing: -0.03em; margin-bo
 /* stage: isometric stack + orbit */
 .stage { position: relative; align-self: stretch; min-height: 0; margin: calc(var(--name) * -0.3) -2rem 0; perspective: 900px; touch-action: pan-y; }
 .stage::before { content: ""; position: absolute; inset: 10% 5% 0; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklch, var(--color-accent) 42%, transparent), color-mix(in oklch, var(--color-accent-2) 10%, transparent) 62%, transparent); filter: blur(14px); }
-.rig { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: center; transform-style: preserve-3d; will-change: transform; }
+.rig { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: center; }
 .orbit { position: absolute; left: 50%; top: 66%; width: min(78%, 660px); aspect-ratio: 3.33; transform: translate(-50%, -50%); border: 1px solid color-mix(in oklch, var(--color-accent) 40%, transparent); border-radius: 50%; }
 .rig picture { display: contents; }
 .avatar { height: 100%; object-position: 50% 100%; width: auto; max-width: 100%; object-fit: contain; -webkit-mask-image: linear-gradient(to bottom, var(--color-text) 84%, transparent); mask-image: linear-gradient(to bottom, var(--color-text) 84%, transparent); }
@@ -246,11 +246,3 @@ footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: va
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-
-/* the 3D avatar sits exactly over its flat picture and takes its place once loaded */
-.avatar3d { position: absolute; max-width: none; cursor: grab; touch-action: pan-y; animation: avatar-in 0.4s ease-out; }
-.avatar3d:active { cursor: grabbing; }
-.rig .avatar3d { -webkit-mask-image: linear-gradient(to bottom, var(--color-text) 85%, transparent); mask-image: linear-gradient(to bottom, var(--color-text) 85%, transparent); }
-.has-3d { opacity: 0; transition: opacity 0.3s 0.15s; }
-@keyframes avatar-in { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .avatar3d { animation: none; } .has-3d { transition: none; } }
