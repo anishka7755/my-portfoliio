@@ -57,7 +57,8 @@
   // Stage: chips orbit the stack; the avatar itself stays still.
   const stage = document.querySelector('.stage');
   const chips = [...stage.querySelectorAll('.chip')];
-  let t = 0, speed = 0.006, goal = 0.006;
+  let t = 0;
+  const speed = 0.006;
   const place = () => {
     const R = Math.min(stage.clientWidth * (innerWidth > 860 ? 0.38 : 0.4), 330);
     chips.forEach((c, i) => {
@@ -68,14 +69,12 @@
     });
   };
   const frame = () => {
-    speed += (goal - speed) * 0.05; t += speed;
+    t += speed;
     place();
     requestAnimationFrame(frame);
   };
   place();
   if (!reduce) {
-    document.querySelector('.hero').addEventListener('pointermove', () => { goal = 0.014; });
-    document.querySelector('.hero').addEventListener('pointerleave', () => { goal = 0.006; });
     requestAnimationFrame(frame);
   }
 })();
