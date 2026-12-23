@@ -175,10 +175,6 @@ h2 { font-size: clamp(2.3rem, 5.6vw, 4.5rem); letter-spacing: -0.03em; margin-bo
 .proj { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--gap); align-items: center; padding-block: 2.75rem; border-top: 1px solid var(--color-line); }
 .proj:last-child { border-bottom: 1px solid var(--color-line); }
 .proj:nth-child(even) .shot { order: 2; }
-.proj:first-child { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-.proj:first-child .shot { aspect-ratio: 16 / 9; }
-.proj:first-child > div:last-child { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); column-gap: var(--gap); align-items: start; }
-.proj:first-child .case { margin-top: 0; }
 .proj h3 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
 .proj .role { color: var(--color-accent-2); margin: 0.35rem 0 1rem; }
 .proj .intro { font-size: 1.15rem; }
@@ -205,11 +201,13 @@ h2 { font-size: clamp(2.3rem, 5.6vw, 4.5rem); letter-spacing: -0.03em; margin-bo
 .exp span { color: var(--color-muted); }
 
 /* contact */
-.contact h2 { font-size: clamp(2.5rem, 7vw, 5.5rem); max-width: 14ch; }
-.contact .panel { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--gap); align-items: end; padding: clamp(1.5rem, 5vw, 4rem); padding-block-start: clamp(2.5rem, 6vw, 5rem); border: 1px solid var(--color-line); border-radius: 2rem; background: linear-gradient(145deg, color-mix(in oklch, var(--color-accent) 26%, var(--color-surface)), var(--color-surface) 80%); }
-.contact h2 { margin-bottom: 1.25rem; font-size: clamp(2.4rem, 5.6vw, 4.75rem); max-width: 12ch; }
-.contact ul { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-.contact .peek { display: block; justify-self: end; width: auto; height: clamp(20rem, 34vw, 29rem); max-width: 100%; object-fit: contain; object-position: 50% 100%; margin: -8rem -1rem calc(-1 * clamp(1.5rem, 5vw, 4rem)); }
+.contact { padding-block: clamp(3rem, 6vw, 4.5rem); }
+.contact .panel { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--gap); align-items: end; padding: clamp(1.5rem, 3.5vw, 2.75rem); border: 1px solid var(--color-line); border-radius: 1.5rem; background: linear-gradient(145deg, color-mix(in oklch, var(--color-accent) 26%, var(--color-surface)), var(--color-surface) 80%); }
+.contact h2 { margin-bottom: 0; font-size: clamp(1.9rem, 3.4vw, 2.75rem); max-width: 18ch; }
+.contact h2 + p { margin-top: 0.75rem; }
+.contact ul { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.contact .btn { padding: 0.6rem 1.15rem; font-size: 0.95rem; }
+.contact .peek { display: block; justify-self: end; width: auto; height: clamp(13rem, 20vw, 17rem); max-width: 100%; object-fit: contain; object-position: 50% 100%; margin: -3rem 0 calc(-1 * clamp(1.5rem, 3.5vw, 2.75rem)); }
 footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: var(--color-muted); font-size: 0.95rem; }
 
 @media (max-width: 860px) {
@@ -221,10 +219,8 @@ footer { padding-block: 2rem; border-top: 1px solid var(--color-line); color: va
   .copy { padding: 1.5rem 0 0; }
   .aside { justify-self: start; max-width: none; padding: 1.75rem 0 0; }
   .contact .panel { grid-template-columns: minmax(0, 1fr); padding-inline: clamp(1.1rem, 5vw, 4rem); padding-bottom: 0; }
-  .contact .peek { justify-self: center; height: 17rem; margin: 0; }
+  .contact .peek { justify-self: center; height: 12rem; margin: 0; }
   .contact .btn { padding-inline: 1.1rem; }
-  .proj:first-child .shot { aspect-ratio: 16 / 10; }
-  .proj:first-child > div:last-child { display: block; }
   .row { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
   .row .n { padding: 0; }
   .defs, .exp li { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
